@@ -1,6 +1,5 @@
-# The Only Resignation Letter I Can Make
+# Physics Did the Burning
 
-You shove in a frozen bagel sideways, set me to 6, and go shower; I didn't burn breakfast, I filed the only resignation letter I can make.
+You wedged a doorstop of sourdough into my sandwich-bread slot, then left to answer 'one email'; physics did the burning, I just held the evidence.
 
-Run `python3 main.py`; it writes the one line above to `/output/entry.txt`
-(or `$OUTPUT_PATH` when set). 138 of 160 characters.
+Run: `python3 main.py` writes the line to `$OUTPUT_PATH` (default `/output/entry.txt`).
