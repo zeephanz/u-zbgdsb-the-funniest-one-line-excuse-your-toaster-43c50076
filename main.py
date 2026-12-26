@@ -1,32 +1,27 @@
 import os
-from pathlib import Path
 
-LINE = "You wedged a doorstop of sourdough into my sandwich-bread slot, then left to answer 'one email'; physics did the burning, I just held the evidence."
-MAX_LEN = 160
+LINE = (
+    "I burnt it because you butter toast over my slots every Sunday "
+    "and call the smoke 'atmosphere' — today I provided extra atmosphere."
+)
 
 
-def checked_line(line: str) -> str:
-    """Validate the toaster's one-line excuse and return it unchanged.
-
-    Explicit checks instead of asserts, so validation still runs when
-    Python is invoked with -O (which strips assert statements), and a
-    future wording tweak fails loudly instead of writing an over-long
-    or multi-line entry.
-    """
-    if not line.strip():
-        raise ValueError("excuse line must not be empty")
-    if "\n" in line or "\r" in line:
-        raise ValueError("excuse must stay on a single line")
-    if len(line) > MAX_LEN:
-        raise ValueError(f"excuse is {len(line)} chars, limit is {MAX_LEN}")
+def validate(line: str) -> str:
+    """Gate guard: one non-blank line within the character limit."""
+    assert line.strip(), "line must not be blank"
+    assert line == line.strip(), "line must not pad with whitespace"
+    assert "\n" not in line and "\r" not in line, "line must be a single line"
+    assert 1 <= len(line) <= 160, len(line)
     return line
 
 
-def main():
-    line = checked_line(LINE)
-    out = Path(os.environ.get("OUTPUT_PATH", "/output/entry.txt"))
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(line + "\n", encoding="utf-8")
+def main() -> None:
+    line = validate(LINE)
+    out = os.environ.get("OUTPUT_PATH", "/output/entry.txt")
+    os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
+    with open(out, "w", encoding="utf-8") as f:
+        f.write(line)
+
 
 if __name__ == "__main__":
     main()
